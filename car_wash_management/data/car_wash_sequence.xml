@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="seq_car_wash_bill" model="ir.sequence">
+        <field name="name">Car Wash Bill</field>
+        <field name="code">car.wash.bill</field>
+        <field name="prefix">CW/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

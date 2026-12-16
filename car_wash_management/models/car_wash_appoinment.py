@@ -126,3 +126,25 @@ class CarWashAppointment(models.Model):
         for rec in self:
             discount_amount = (rec.rate * rec.discount) / 100 if rec.discount else 0.0
             rec.final_amount = rec.rate - discount_amount
+
+    def action_print_bill(self):
+        return self.env.ref(
+            'car_wash_management.action_report_car_wash_bill'
+        ).report_action(self)
+
+    bill_number = fields.Char(
+        string="Bill Number",
+        readonly=True,
+        copy=False,
+        default="New"
+    )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('bill_number', 'New') == 'New':
+                vals['bill_number'] = self.env[
+                                          'ir.sequence'
+                                      ].next_by_code('car.wash.bill') or 'New'
+
+        return super().create(vals_list)

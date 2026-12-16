@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- PDF Report Action -->
+    <record id="action_report_car_wash_bill" model="ir.actions.report">
+        <field name="name">Car Wash Bill</field>
+        <field name="model">car.wash.appointment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">car_wash_management.report_car_wash_bill</field>
+        <field name="report_file">car_wash_management.report_car_wash_bill</field>
+        <field name="binding_model_id"
+               ref="model_car_wash_appointment"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Car Wash Bill - %s' % (object.display_name)</field>
+    </record>
+
+    <!-- QWeb Report Template -->
+    <template id="report_car_wash_bill">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <h2 class="text-center">
+                            CAR WASH BILL
+                        </h2>
+
+                        <hr/>
+
+
+
+                        <!-- Customer Details -->
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <strong>Customer Details</strong>
+                                <br/>
+                                Customer:
+                                <span t-field="doc.customer_id"/>
+                                <br/>
+                                Mobile:
+                                <span t-field="doc.customer_mobile"/>
+                                <br/>
+                                   Bill Number:
+                                <span t-field="doc.bill_number"/>
+                            </div>
+
+                            <div class="col-6">
+                                <strong>Vehicle Details</strong>
+                                <br/>
+                                Vehicle:
+                                <span t-field="doc.vehicle_number_id"/>
+                                <br/>
+                                Date:
+                                <span t-field="doc.in_time"/>
+                                <br/>
+                                Employee:
+                                <span t-field="doc.employee_id"/>
+                            </div>
+                        </div>
+
+                        <br/>
+
+                        <!-- Car Wash Services -->
+                        <h4>Car Wash Services</h4>
+
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Vehicle Type</th>
+                                    <th class="text-end">Rate</th>
+                                    <th class="text-end">Discount</th>
+                                    <th class="text-end">Discount Amount</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr t-foreach="doc.billing_line_ids"
+                                    t-as="line">
+
+                                    <td>
+                                        <span t-field="line.wash_type_id"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="line.vehicle_type_id"/>
+                                    </td>
+
+                                    <td class="text-end">
+                                        <span t-field="line.rate"/>
+                                    </td>
+
+                                    <td class="text-end">
+                                        <span t-field="line.discount"/>
+                                    </td>
+
+                                    <td class="text-end">
+                                        <span t-field="line.discount_amount"/>
+                                    </td>
+
+                                    <td class="text-end">
+                                        <span t-field="line.total_amount"/>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Additional Products -->
+                        <t t-if="doc.product_line_ids">
+                            <h4>Additional Products</h4>
+
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>UOM</th>
+                                        <th class="text-end">Quantity</th>
+                                        <th class="text-end">Unit Price</th>
+                                        <th class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr t-foreach="doc.product_line_ids"
+                                        t-as="product">
+
+                                        <td>
+                                            <span t-field="product.product_id"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="product.uom_id"/>
+                                        </td>
+
+                                        <td class="text-end">
+                                            <span t-field="product.quantity"/>
+                                        </td>
+
+                                        <td class="text-end">
+                                            <span t-field="product.price_unit"/>
+                                        </td>
+
+                                        <td class="text-end">
+                                            <span t-field="product.subtotal"/>
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Grand Total -->
+                        <div class="row mt-4">
+                            <div class="col-7"/>
+                            <div class="col-5">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>Grand Total</th>
+                                        <td class="text-end">
+                                            <strong>
+                                                <span t-field="doc.total_amount"/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <br/>
+                        <br/>
+
+                        <div class="text-center">
+                            <strong>Thank You! Visit Again.</strong>
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

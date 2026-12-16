@@ -50,12 +50,18 @@
                             class="btn-success"/>
                     <button name="action_deliver" string="Deliver" type="object"
                             class="btn-secondary"/>
+                    <button name="action_print_bill"
+        string="Print Bill"
+        type="object"
+        class="btn-primary"
+        icon="fa-print"/>
                     <field name="state" widget="statusbar" statusbar_visible="new,started,pending,finished,delivered"/>
                 </header>
 
                 <sheet>
                     <group>
                         <group class="custom-group-bg">
+                            <field name="bill_number" readonly="1"/>
                             <field name="vehicle_number_id"/>
                             <field name="in_time"/>
                             <field name="customer_id"/>

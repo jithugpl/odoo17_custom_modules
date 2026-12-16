@@ -17,7 +17,9 @@
         'views/vehicle_type_views.xml',
         'views/vehicle_details_views.xml',
         'views/detailing_appoinment_views.xml',
-        'views/home_page.xml'
+        'views/home_page.xml',
+        'data/car_wash_sequence.xml',
+         'report/car_wash_bill_report.xml'
 
     ],
     'assets': {
